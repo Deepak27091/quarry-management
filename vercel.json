@@ -1,0 +1,4 @@
+{
+  "buildCommand": "node -e \"if(process.env.API_URL){require('fs').writeFileSync('app/config.js','window.TEJA_API_URL='+JSON.stringify(process.env.API_URL.replace(/\\/+$/,''))+';\\n')}\"",
+  "outputDirectory": "app"
+}

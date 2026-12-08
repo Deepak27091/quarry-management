@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment: {POSTGRES_USER: teja, POSTGRES_PASSWORD: "${DB_PASSWORD:-teja}", POSTGRES_DB: teja}
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck: {test: ["CMD-SHELL","pg_isready -U teja"], interval: 5s, retries: 10}
+  api:
+    build: {context: ., dockerfile: server/Dockerfile}
+    restart: unless-stopped
+    env_file: server/.env
+    depends_on: {db: {condition: service_healthy}}
+    ports: ["127.0.0.1:8000:8000"]
+  backup:
+    image: postgres:16
+    restart: unless-stopped
+    depends_on: [db]
+    environment: {PGPASSWORD: "${DB_PASSWORD:-teja}"}
+    volumes: ["./backups:/backups"]
+    entrypoint: ["sh","-c","while true; do pg_dump -h db -U teja -Fc teja > /backups/teja-$(date +%F).dump && find /backups -name '*.dump' -mtime +30 -delete; sleep 86400; done"]
+volumes:
+  pgdata:

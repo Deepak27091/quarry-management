@@ -1,0 +1,15 @@
+{
+  "name": "teja-quarry",
+  "version": "2.8.0",
+  "private": true,
+  "description": "TEJA Quarry Manager - granite quarry management app (prototype frontend)",
+  "scripts": {
+    "serve": "npx serve .",
+    "test": "python tests/smoke_test.py"
+  },
+  "devDependencies": {
+    "jspdf": "2.5.1",
+    "jspdf-autotable": "3.8.2",
+    "xlsx": "0.18.5"
+  }
+}
