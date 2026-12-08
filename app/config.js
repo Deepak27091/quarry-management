@@ -10,4 +10,4 @@ window.TEJA_API_URL = (
   location.hostname === "127.0.0.1" ||
   location.hostname === "localhost" ||
   location.hostname.endsWith(".onrender.com")
-) ? "" : "https://tenaxx-quarry-api.onrender.com";
+) ? "" : "https://teja-quarry-api.onrender.com";
